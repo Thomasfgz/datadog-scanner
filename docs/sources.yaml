@@ -1,0 +1,139 @@
+version: "1.0"
+description: >
+  Maps each runtime and Datadog product to its official documentation path.
+  After running setup.sh, all paths resolve to docs/datadog/content/en/...
+  The scanner reads these files using the Read tool — no internet required after setup.
+
+base_path: "docs/datadog/content/en"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# RUNTIME → APM instrumentation docs
+# Scanner reads the relevant path when it detects a runtime in the target repo.
+# ─────────────────────────────────────────────────────────────────────────────
+runtimes:
+  dotnet:
+    detection_signals: ["*.csproj", "*.sln", "*.fsproj"]
+    docs:
+      auto_instrumentation: "tracing/trace_collection/automatic_instrumentation"
+      manual_setup:         "tracing/trace_collection/dd_libraries/dotnet-core.md"
+      unified_tagging:      "getting_started/tagging/unified_service_tagging.md"
+
+  nodejs:
+    detection_signals: ["package.json"]
+    docs:
+      auto_instrumentation: "tracing/trace_collection/automatic_instrumentation"
+      manual_setup:         "tracing/trace_collection/dd_libraries/nodejs.md"
+      unified_tagging:      "getting_started/tagging/unified_service_tagging.md"
+
+  python:
+    detection_signals: ["requirements.txt", "pyproject.toml", "setup.py", "Pipfile"]
+    docs:
+      auto_instrumentation: "tracing/trace_collection/automatic_instrumentation"
+      manual_setup:         "tracing/trace_collection/dd_libraries/python.md"
+      unified_tagging:      "getting_started/tagging/unified_service_tagging.md"
+
+  java:
+    detection_signals: ["pom.xml", "build.gradle", "build.gradle.kts"]
+    docs:
+      auto_instrumentation: "tracing/trace_collection/automatic_instrumentation"
+      manual_setup:         "tracing/trace_collection/dd_libraries/java.md"
+      unified_tagging:      "getting_started/tagging/unified_service_tagging.md"
+
+  go:
+    detection_signals: ["go.mod"]
+    manual_only: true
+    docs:
+      manual_setup: "tracing/trace_collection/dd_libraries/go.md"
+      unified_tagging: "getting_started/tagging/unified_service_tagging.md"
+    scanner_note: "Go has no auto-instrumentation. Output doc path for app team, no PR generated."
+
+  ruby:
+    detection_signals: ["Gemfile", "*.gemspec"]
+    docs:
+      auto_instrumentation: "tracing/trace_collection/automatic_instrumentation"
+      manual_setup:         "tracing/trace_collection/dd_libraries/ruby.md"
+      unified_tagging:      "getting_started/tagging/unified_service_tagging.md"
+
+  php:
+    detection_signals: ["composer.json"]
+    docs:
+      auto_instrumentation: "tracing/trace_collection/automatic_instrumentation"
+      manual_setup:         "tracing/trace_collection/dd_libraries/php.md"
+      unified_tagging:      "getting_started/tagging/unified_service_tagging.md"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DEPLOYMENT PLATFORM → infrastructure/container docs
+# ─────────────────────────────────────────────────────────────────────────────
+platforms:
+  kubernetes:
+    detection_signals: ["kind: Deployment", "kind: StatefulSet", "kind: DaemonSet"]
+    docs:
+      apm_setup:       "containers/kubernetes/apm.md"
+      unified_tagging: "getting_started/tagging/unified_service_tagging.md"
+      agent_setup:     "containers/kubernetes"
+
+  docker:
+    detection_signals: ["Dockerfile", "docker-compose.yml", "compose.yml"]
+    docs:
+      apm_setup:       "containers/docker/apm.md"
+      log_collection:  "logs/log_collection/docker.md"
+      agent_setup:     "containers/docker"
+
+  bare_metal:
+    detection_signals: []  # fallback
+    docs:
+      agent_setup:     "agent"
+      log_collection:  "logs/log_collection"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DATADOG PRODUCTS — loaded based on what the scanner is asked to configure
+# ─────────────────────────────────────────────────────────────────────────────
+products:
+  apm:
+    docs:
+      overview:        "tracing"
+      setup:           "tracing/trace_collection"
+      service_catalog: "tracing/service_catalog/adding_metadata.md"
+
+  logs:
+    docs:
+      overview:       "logs"
+      collection:     "logs/log_collection"
+      pipelines:      "logs/log_configuration/pipelines.md"
+      indexes:        "logs/log_configuration/indexes.md"
+
+  infrastructure:
+    docs:
+      overview:       "infrastructure"
+      agent_checks:   "agent"
+
+  synthetics:
+    docs:
+      overview:       "synthetics"
+      api_tests:      "synthetics/api_tests"
+      browser_tests:  "synthetics/browser_tests"
+
+  rum:
+    docs:
+      overview:       "real_user_monitoring"
+      browser:        "real_user_monitoring/browser"
+      mobile:         "real_user_monitoring/mobile_and_tv_monitoring"
+
+  monitors:
+    docs:
+      overview:       "monitors"
+      types:          "monitors/types"
+      notify:         "monitors/notify"
+
+  dashboards:
+    docs:
+      overview:       "dashboards"
+      widgets:        "dashboards/widgets"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ALWAYS READ — loaded for every scan regardless of runtime or product
+# ─────────────────────────────────────────────────────────────────────────────
+always_read:
+  unified_tagging:  "getting_started/tagging/unified_service_tagging.md"
+  service_catalog:  "tracing/service_catalog/adding_metadata.md"
+  tagging_best_practices: "getting_started/tagging"

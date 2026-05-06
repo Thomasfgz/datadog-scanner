@@ -1,0 +1,17 @@
+platform: bare-metal
+description: >
+  Structural reference for patching host-based agent config and CI pipelines.
+  Tags are set in /etc/datadog-agent/datadog.yaml.
+
+# Location of the tags block in datadog.yaml
+agent_config_tags_location: "tags"
+
+# CI pipeline env var injection locations by CI system
+ci_env_locations:
+  github_actions:  "jobs.{job_name}.env"
+  gitlab:          "variables"
+  jenkins:         "environment {}"
+  azure_devops:    "variables"
+
+# Note always included in PR description
+deployment_note: "Agent restart required after datadog.yaml changes."

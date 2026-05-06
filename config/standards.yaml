@@ -1,0 +1,65 @@
+version: "1.0"
+description: >
+  Tagging standards for this organisation.
+  Edit this file to match your org's conventions before running the scanner.
+  The scanner will enforce these values — any generated output that violates
+  these rules will be blocked by the validator.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Required tags — must be present on every instrumented service
+# ─────────────────────────────────────────────────────────────────────────────
+tags:
+  env:
+    allowed: [prod, uat, staging, dev]
+    required: true
+    description: "Deployment environment. Use exactly these values — no aliases."
+
+  service:
+    pattern: "^[a-z0-9-]+$"
+    prefix: ""            # set to e.g. "acme-" to enforce "acme-<name>" on all services
+    required: true
+
+  team:
+    pattern: "^[a-z0-9-]+$"
+    prefix: ""            # set to e.g. "team-" to enforce "team-<name>"
+    required: true
+
+  version:
+    description: "Use CI commit SHA or semantic version. Populated from CI env var."
+    required: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Optional tags — add your org-specific tags here
+# ─────────────────────────────────────────────────────────────────────────────
+optional_tags:
+  app_id:
+    pattern: ""           # e.g. "^app-\\d{11}$" for a specific ID format
+    description: "Internal application/asset ID from your CMDB or registry"
+
+  criticality:
+    allowed: [p1, p2, p3]
+    description: "Business criticality tier"
+
+  platform:
+    allowed: []           # e.g. [kubernetes, aws, azure, on-prem]
+    description: "Hosting platform"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Naming conventions — used when generating resource names
+# ─────────────────────────────────────────────────────────────────────────────
+resource_naming:
+  monitor:    "[{team}][{service}] {signal} — {env}"
+  dashboard:  "{team} | {service} — {type} | {env}"
+  synthetic:  "[{team}][{service}] {check_name}"
+  slo:        "[{team}][{service}] {description}"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Datadog site — set to match your org's Datadog region
+# ─────────────────────────────────────────────────────────────────────────────
+datadog:
+  site: "datadoghq.com"    # datadoghq.com | datadoghq.eu | us3.datadoghq.com | us5.datadoghq.com | ap1.datadoghq.com
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Software catalog schema version
+# ─────────────────────────────────────────────────────────────────────────────
+catalog_schema_version: "v2.2"

@@ -1,0 +1,21 @@
+platform: docker-compose
+description: >
+  Structural reference for patching docker-compose files.
+  Tells the scanner where to add env vars and whether a Datadog agent
+  sidecar service is needed.
+
+# Where to add DD env vars in each application service
+env_location: "services.{service_name}.environment"
+
+# Whether to add a Datadog agent sidecar service if not present
+agent_sidecar_required: true
+agent_sidecar_service_name: "datadog-agent"
+
+# Structural format for environment entries
+env_format:
+  block_style: |
+    environment:
+      {VAR_NAME}: "{value}"
+  list_style: |
+    environment:
+      - {VAR_NAME}={value}

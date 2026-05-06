@@ -1,0 +1,32 @@
+platform: kubernetes
+description: >
+  Structural reference for patching Kubernetes Deployment manifests.
+  The scanner uses this to know WHERE to add annotations and env vars.
+  WHAT to add (specific env var values, tracer versions) comes from the
+  official Datadog docs read by the scanner.
+
+# Annotations added to spec.template.metadata.annotations
+# The runtime-specific library annotation (e.g. admission.datadoghq.com/dotnet-lib.version)
+# is determined by the scanner from the Datadog docs after runtime detection.
+pod_annotations_location: "spec.template.metadata.annotations"
+
+# Env vars injected into spec.template.spec.containers[*].env
+container_env_location: "spec.template.spec.containers[*].env"
+
+# Labels for unified service tagging — spec.template.metadata.labels
+pod_labels_location: "spec.template.metadata.labels"
+unified_tagging_labels:
+  - "tags.datadoghq.com/env"
+  - "tags.datadoghq.com/service"
+  - "tags.datadoghq.com/version"
+
+# Structural template for env var entries
+env_var_format:
+  static: |
+    - name: {VAR_NAME}
+      value: "{value}"
+  from_field: |
+    - name: {VAR_NAME}
+      valueFrom:
+        fieldRef:
+          fieldPath: {field_path}

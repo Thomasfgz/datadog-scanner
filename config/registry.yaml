@@ -1,0 +1,34 @@
+version: "1.0"
+description: >
+  Maps repository names to application metadata.
+  The scanner looks up the target repo name here to resolve tag values.
+  If a repo is not listed, the scanner outputs an assessment only — no PR.
+
+  Add one entry per repo. All fields marked required must be populated
+  before the scanner will generate a PR for that repo.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Example entries — replace with your actual repos
+# ─────────────────────────────────────────────────────────────────────────────
+repos:
+  my-api-service:                # must match the repo folder/clone name exactly
+    service_name: my-api-service # used as DD_SERVICE (prefix applied from standards if set)
+    team: platform               # used as team tag
+    env_default: prod            # default env if not specified at scan time
+    app_id: ""                   # optional — your internal asset/app ID
+    criticality: p2              # optional — p1/p2/p3
+    platform: kubernetes         # optional — kubernetes/docker/bare-metal/aws/azure
+    owner_name: "Jane Smith"
+    owner_email: "jane@example.com"
+    description: "Core API service"
+
+  frontend-app:
+    service_name: frontend-app
+    team: web
+    env_default: prod
+    app_id: ""
+    criticality: p2
+    platform: kubernetes
+    owner_name: "John Doe"
+    owner_email: "john@example.com"
+    description: "Customer-facing web frontend"
